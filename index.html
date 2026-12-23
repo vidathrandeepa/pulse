@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><link rel="icon" href="data:," /><title>Pulse Pro / Uptime monitoring</title
+  ><link rel="stylesheet" href="./font.css" /><link
+    rel="stylesheet"
+    href="./style.css"
+  />
+  <body>
+    <header>
+      <button id="logo">
+        <i>&#xf011;</i> <span id="wordmark">PulsePro</span>
+      </button>
+      <button id="demo" disabled>Demo only</button
+      ><button id="bell" title="Incidents">
+        <i>&#xf0f3;</i><sup id="down"></sup></button
+      ><button id="help" title="Help"><i>&#xf1cd;</i></button
+      ><button id="theme" title="Toggle color theme"><i>&#xf185;</i></button
+      ><button id="account"><b>L</b> Local <i>&#xf061;</i> Operator</button>
+    </header>
+    <nav>
+      <section>
+        <button id="collapse" title="Collapse sidebar"><i>&#xf101;</i></button
+        ><button id="wide" title="Adjust sidebar width"><i>&#xf07e;</i></button
+        ><button id="menu" title="Toggle navigation"><i>&#xf0c9;</i></button>
+      </section>
+      <label class="quick"
+        ><input
+          id="quick"
+          aria-label="Find monitor"
+          placeholder="IP/Domain Search"
+        /><i>&#xf002;</i></label
+      >
+      <div class="menu">
+        <button id="dashboard">
+          <i aria-hidden="true">&#xf0e4;</i>Dashboard</button
+        ><button id="overview">
+          <i aria-hidden="true">&#xf233;</i>Uptime Monitors</button
+        ><button
+          id="black"
+          data-hosted
+          title="Hosted service unavailable locally"
+        >
+          <i aria-hidden="true">&#xf1c0;</i>Blacklist Monitors</button
+        ><button
+          id="lookup"
+          data-hosted
+          title="Hosted service unavailable locally"
+        >
+          <i aria-hidden="true">&#xf085;</i>Blacklist Check</button
+        ><button id="statusPage">
+          <i aria-hidden="true">&#xf0a1;</i>Status Pages</button
+        ><button
+          id="contacts"
+          data-hosted
+          title="Hosted service unavailable locally"
+        >
+          <i aria-hidden="true">&#xf0c0;</i>Contact Lists</button
+        ><button id="brand">
+          <i aria-hidden="true">&#xf097;</i>White Label</button
+        ><button
+          id="users"
+          data-hosted
+          title="Hosted service unavailable locally"
+        >
+          <i aria-hidden="true">&#xf0c0;</i>Sub-Accounts</button
+        ><button id="activity">
+          <i aria-hidden="true">&#xf0f6;</i>Activity Log</button
+        ><button
+          id="billing"
+          data-hosted
+          title="Hosted service unavailable locally"
+        >
+          <i aria-hidden="true">&#xf155;</i>Billing</button
+        ><button id="support"><i aria-hidden="true">&#xf1cd;</i>Support</button
+        ><button id="api"><i aria-hidden="true">&#xf121;</i>API & MCP</button
+        ><button id="changes">
+          <i aria-hidden="true">&#xf201;</i>Changelog</button
+        ><button id="events"><i aria-hidden="true">&#xf071;</i>Incidents</button
+        ><button id="alerts">
+          <i aria-hidden="true">&#xf0f3;</i>Enable alerts
+        </button>
+      </div>
+      <span id="sync">Connecting…</span>
+    </nav>
+    <main>
+      <div id="tip">
+        <i>&#xf05a;</i> ICMP may be blocked by firewalls.
+        <button id="guide">Read this</button> to avoid false positives.
+        <button id="dismissTip" aria-label="Hide tip">×</button>
+      </div>
+      <div id="crumb">
+        <i>&#xf015;</i> Home &nbsp; › &nbsp; <button id="home">Dashboard</button
+        ><span id="trail"></span>
+      </div>
+      <div id="notice" role="alert" hidden></div>
+      <div id="dash" hidden></div>
+      <article aria-label="Monitoring results">
+        <section class="bar">
+          <h1>
+            <i>&#xf05a;</i> <span id="heading">Uptime Monitors</span>
+            <button id="docs">(view documentation)</button>
+          </h1>
+          <div class="tools">
+            <button id="add"><i>&#xf067;</i> Add Monitor</button
+            ><button id="refresh"><i>&#xf021;</i> Refresh</button>
+            <details id="sortBox">
+              <summary><i>&#xf162;</i> Sort ﹀</summary>
+              <div>
+                <select aria-label="Sort monitors" id="sort">
+                  <option>Newest first</option>
+                  <option>Name</option>
+                  <option>Lowest uptime</option>
+                  <option>Down first</option>
+                </select>
+              </div>
+            </details>
+            <details>
+              <summary><i>&#xf0b0;</i> Filter ﹀</summary>
+              <div>
+                <select id="filter" aria-label="Status">
+                  <option>All statuses</option>
+                  <option>Up</option>
+                  <option>Down</option>
+                  <option>Paused</option>
+                  <option>Probe error</option>
+                  <option>Maintenance</option>
+                  <option>Pending</option>
+                </select>
+                <select id="category" aria-label="Filter category"></select>
+              </div>
+            </details>
+            <details>
+              <summary><i>&#xf093;</i> Import ﹀</summary>
+              <div>
+                <button id="import">Import settings</button
+                ><input type="file" id="file" accept=".json" hidden /><button
+                  id="backup"
+                >
+                  Export settings</button
+                ><button id="download">Export checks CSV</button>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="finder">
+          <button id="tune" title="Filter monitors"><i>&#xf1de;</i></button
+          ><input
+            type="search"
+            id="search"
+            aria-label="Search monitors"
+            placeholder="Search..."
+          /><button id="find" title="Focus search"><i>&#xf002;</i></button
+          ><button data-clear title="Clear filters"><i>&#xf00d;</i></button
+          ><button id="cloud" title="Export checks"><i>&#xf0c2;</i></button>
+        </section>
+        <section id="bulk">
+          <div class="pages">
+            Page <button id="prev" aria-label="Previous page">‹</button
+            ><input
+              id="pageNum"
+              aria-label="Page number"
+              type="number"
+              min="1"
+              value="1"
+            /><button id="next" aria-label="Next page">›</button> of
+            <span id="pages">1</span>
+          </div>
+          <label
+            >View
+            <select id="size">
+              <option>10</option>
+              <option>20</option>
+              <option>30</option>
+              <option>50</option>
+              <option>100</option>
+              <option>200</option>
+              <option selected>300</option>
+            </select>
+            monitors</label
+          >
+          <div class="actions">
+            <select id="group" aria-label="Group actions">
+              <option value="">Group Actions…</option>
+              <option value="-1">Pause selected</option>
+              <option value="0">Resume selected</option>
+              <option value="15">Maintenance · 15 min</option>
+              <option value="60">Maintenance · 1 h</option>
+              <option value="240">Maintenance · 4 h</option>
+            </select>
+            <button
+              id="apply"
+              title="Apply group action"
+              aria-label="Apply group action"
+            ></button>
+          </div>
+        </section>
+        <div id="count" role="status"></div>
+        <input type="checkbox" id="all" aria-label="Select page" />
+        <div id="list"><p class="empty">Loading monitors…</p></div>
+      </article>
+      <footer>Interactive demo · Synthetic data · No live monitoring</footer>
+    </main>
+    <dialog id="info">
+      <section>
+        <h2 id="infoTitle"></h2>
+        <button id="exit" aria-label="Close">×</button>
+      </section>
+      <div id="copy"></div>
+    </dialog>
+    <dialog id="modal" aria-labelledby="editorTitle">
+      <form id="editor">
+        <section>
+          <h2 id="editorTitle">New monitor</h2>
+          <button type="button" id="dismiss" aria-label="Close editor">
+            ✕
+          </button>
+        </section>
+        <label
+          >Monitor Type<select name="type" id="kind" required>
+            <option value=""></option>
+            <option value="HTTP">Website Monitor</option>
+            <option value="Ping">Ping/Service Monitor</option>
+            <option disabled>SMTP Monitor · hosted</option>
+            <option disabled>Heartbeat Monitor · hosted</option>
+          </select></label
+        >
+        <div id="fields" hidden>
+          <label
+            >Monitor Name<input required maxlength="60" name="name" /><sub
+              >A user friendly name for your uptime monitor to help you identify
+              it.</sub
+            ></label
+          >
+          <label
+            ><span id="hint">Hostname or IPv4 address</span
+            ><input
+              required
+              name="target"
+              id="target"
+              maxlength="1500"
+              spellcheck="false"
+              placeholder="127.0.0.1" /></label
+          ><label id="portRow" hidden
+            >Port Number<input
+              type="number"
+              name="port"
+              min="1"
+              max="65535"
+              placeholder="Leave blank for ICMP ping" /></label
+          ><label
+            >(Optional) Category<input
+              name="category"
+              maxlength="50"
+              placeholder="Infrastructure" /></label
+          ><label
+            >Checkup Frequency<select name="interval">
+              <option value="30">30 seconds</option>
+              <option selected value="60">1 minute</option>
+              <option value="300">5 minutes</option>
+              <option value="900">15 minutes</option>
+            </select></label
+          >
+          <details>
+            <summary>Show advanced settings</summary>
+            <label
+              >Timeout per try<select name="timeout">
+                <option value="3">3 seconds</option>
+                <option selected value="7">7 seconds</option>
+                <option value="10">10 seconds</option>
+              </select></label
+            ><label
+              >Maximum tries<select name="attempts">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+              </select></label
+            ><label>Private notes<input name="notes" maxlength="500" /></label>
+          </details>
+          <p>
+            Use only endpoints you own or have permission to monitor. Avoid
+            secrets in URLs.
+          </p>
+          <p role="alert" id="invalid" hidden></p>
+        </div>
+        <section class="bottom">
+          <button class="primary" hidden>Add Monitor</button
+          ><button type="button" id="cancel">Cancel</button>
+        </section>
+      </form>
+    </dialog>
+    <dialog id="detail" aria-labelledby="detailTitle"></dialog>
+    <script src="./app.js"></script>
+  </body>
+</html>
